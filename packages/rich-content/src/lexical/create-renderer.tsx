@@ -58,6 +58,7 @@ import { STOCK_NODE_KEY } from './biz/stock/augment'
 import { StockBlock } from './biz/stock/block'
 import { yohakuStockModule } from './biz/stock/module'
 import { BlockBoundary } from './block-boundary'
+import { openImagePayloadOf } from './open-image-payload'
 import {
   configuredDynamicModule,
   setDynamicCatalogHost,
@@ -124,14 +125,12 @@ const handleLexicalImageClick: OnImageClick = ({
 }) => {
   const imageElement = target instanceof HTMLImageElement ? target : null
   imageClickCaptureHolder.current?.(imageElement)
-  openImageHolder.current?.({
-    images: images.map((image) => image.src),
-    index,
-    source: imageElement
-      ? imagePreviewSourceFromElement(imageElement)
-      : undefined,
-    src: current.src,
-  })
+  openImageHolder.current?.(
+    openImagePayloadOf(
+      { current, images, index },
+      imageElement ? imagePreviewSourceFromElement(imageElement) : undefined,
+    ),
+  )
 }
 
 const configuredImageModule = imageModule.setup({

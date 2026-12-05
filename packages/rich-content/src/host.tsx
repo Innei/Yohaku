@@ -71,9 +71,18 @@ export interface ImagePreviewSource {
   }
 }
 
+export interface OpenImageItem {
+  alt?: string
+  caption?: string
+  height?: number
+  src: string
+  width?: number
+}
+
 export interface OpenImagePayload {
   images: string[]
   index: number
+  items?: OpenImageItem[]
   source?: ImagePreviewSource
   src: string
 }
