@@ -25,9 +25,9 @@
   "homepage": "https://github.com/expo/expo/tree/main/packages/@expo/dom-webview",
   "dependencies": {},
   "devDependencies": {
-    "@types/react": "~19.3.0",
-    "oxc-parser": "^0.159.0",
-    "vitest": "^5.1.1"
+    "@types/react": "~19.3.3",
+    "oxc-parser": "^0.161.0",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "expo": "*",
