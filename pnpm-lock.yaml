@@ -386,8 +386,8 @@ importers:
         specifier: 0.13.0
         version: 0.13.0(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.86.3(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(react@19.3.1)(supports-color@8.1.1)
       react-tweet:
-        specifier: npm:@innei/react-tweet@4.0.0
-        version: '@innei/react-tweet@4.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
+        specifier: npm:@innei/react-tweet@4.0.1
+        version: '@innei/react-tweet@4.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       thumbhash:
         specifier: 0.1.1
         version: 0.1.1
@@ -569,8 +569,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       react-tweet:
-        specifier: npm:@innei/react-tweet@4.0.0
-        version: '@innei/react-tweet@4.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
+        specifier: npm:@innei/react-tweet@4.0.1
+        version: '@innei/react-tweet@4.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)'
       tailwindcss:
         specifier: ^4.3.3
         version: 4.3.3
@@ -2365,6 +2365,12 @@ packages:
 
   '@innei/react-tweet@4.0.0':
     resolution: {integrity: sha512-s9C80t/O6YSI4FrBDUfOlsPXe4t29IpNz+OBujbT96tlZJcBIl2+m/LALKjknwqtoFyPUvDO6IgEE7TLWJCyBw==}
+    peerDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1
+
+  '@innei/react-tweet@4.0.1':
+    resolution: {integrity: sha512-VM7IPTIuyptuPywJaUcoPVXkSQdu7d5hY5gIybFaMbtTsb7pOlBhvseRHz5alZQF0TZZaTcUXAptUWIgiE/sVw==}
     peerDependencies:
       react: 19.3.1
       react-dom: 19.3.1
@@ -8684,6 +8690,13 @@ snapshots:
       react: 19.3.1
 
   '@innei/react-tweet@4.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@stylexjs/stylex': 0.19.0
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      swr: 2.5.1(react@19.3.1)
+
+  '@innei/react-tweet@4.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@stylexjs/stylex': 0.19.0
       react: 19.3.1

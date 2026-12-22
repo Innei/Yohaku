@@ -54,6 +54,7 @@ minimumReleaseAgeExclude:
   - better-auth@1.7.16
   - better-call@1.4.5
   - '@haklex/rich-ext-whiteboard@0.65.1 || 0.65.7 || 0.67.1 || 0.67.2 || 0.67.3 || 0.67.4 || 0.69.0 || 0.70.1 || 0.71.0 || 0.71.0 || 0.72.0 || 0.73.1 || 0.73.2 || 0.74.0'
+  - '@innei/react-tweet@4.0.1'
 
 overrides:
   # No TypeScript compiler is installed: the app is checked with
