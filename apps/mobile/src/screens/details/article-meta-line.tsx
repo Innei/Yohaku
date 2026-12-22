@@ -24,6 +24,8 @@ export function useArticleMetaLineText({
   parts: (string | null | undefined)[]
 }) {
   const t = useTranslations('notice')
-  const disclosure = aiGen?.length ? aiGenLabels(aiGen, t).join(' · ') : null
+  const disclosure = aiGen?.length
+    ? aiGenLabels(aiGen, t).join(' · ') || null
+    : null
   return [...parts, disclosure].filter(Boolean).join(' · ')
 }
