@@ -4,6 +4,7 @@ import {
   EmbedNode,
   type SerializedEmbedNode,
 } from '@haklex/rich-compose/modules/embed'
+import { EmbedRendererProvider } from '@haklex/rich-ext-embed'
 import type {
   EditorConfig,
   LexicalEditor,
@@ -14,6 +15,7 @@ import type { ReactElement } from 'react'
 import { PrintCaption } from '../../host'
 import { parseGithubFileUrl } from './github-file'
 import { PortableGithubFileEmbed } from './github-file-embed'
+import { yohakuEmbedRenderers } from './tweet-embed'
 
 export class YohakuEmbedNode extends EmbedNode {
   static getType(): string {
@@ -37,7 +39,9 @@ export class YohakuEmbedNode extends EmbedNode {
       this.getSource() === 'github-file' || parseGithubFileUrl(url) ? (
         <PortableGithubFileEmbed href={url} />
       ) : (
-        super.decorate(editor, config)
+        <EmbedRendererProvider value={yohakuEmbedRenderers}>
+          {super.decorate(editor, config)}
+        </EmbedRendererProvider>
       )
     return <PrintCaption kind="embed">{body}</PrintCaption>
   }

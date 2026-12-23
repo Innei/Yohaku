@@ -186,6 +186,7 @@ export interface HostCapabilities {
     InlineLink?: ComponentType<InlineLinkProps>
     MapBlock?: ComponentType<MapSlotProps>
     StockKLine?: ComponentType<StockKLineProps>
+    Tweet?: ComponentType<{ id: string; url: string }>
   }
   theme: 'dark' | 'light'
   // The configured site URL, not the browsing origin (window.location.origin)
