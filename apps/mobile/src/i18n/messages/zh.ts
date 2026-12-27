@@ -144,6 +144,7 @@ export const zh = {
     insightsLoading: '余白加载中…',
     insightsFailed: '余白加载失败，点此重试',
     insightsMissing: '这篇还没有余白',
+    insightsRefLabel: '跳至原文',
     aiHandmade: '手作',
     aiAssist: '辅助',
     aiFully: 'AI 主笔',

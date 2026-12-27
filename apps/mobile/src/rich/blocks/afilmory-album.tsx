@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { SymbolView } from 'expo-symbols'
 import type { ReactNode } from 'react'
 import { Image, StyleSheet, View } from 'react-native'
 
@@ -242,8 +243,13 @@ export function AfilmoryAlbum({
             }
           >
             <AppText color={palette.accent} variant="secondary">
-              全部 ↗
+              全部
             </AppText>
+            <SymbolView
+              name="arrow.up.right"
+              size={9}
+              tintColor={palette.accent}
+            />
           </NativePressable>
         </View>
         <View style={styles.body}>{body}</View>
@@ -270,7 +276,13 @@ const styles = StyleSheet.create({
   headerText: { flex: 1, gap: 2, minWidth: 0, paddingVertical: 10 },
   title: { ...fonts.sansSemiBold, fontSize: 14, lineHeight: 20 },
   summary: { ...fonts.mono, fontSize: 10.5, lineHeight: 14 },
-  viewAll: { justifyContent: 'center', minHeight: 44 },
+  viewAll: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 3,
+    justifyContent: 'center',
+    minHeight: 44,
+  },
   body: { padding: BODY_PADDING },
   mark: {
     alignItems: 'flex-end',

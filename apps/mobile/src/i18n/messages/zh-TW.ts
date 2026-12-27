@@ -144,6 +144,7 @@ export const zhTW = {
     insightsLoading: '餘白載入中…',
     insightsFailed: '餘白載入失敗，點此重試',
     insightsMissing: '這篇還沒有餘白',
+    insightsRefLabel: '跳至原文',
     aiHandmade: '手作',
     aiAssist: '輔助',
     aiFully: 'AI 主筆',

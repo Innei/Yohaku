@@ -1,6 +1,7 @@
 import { type MenuAction, MenuView } from '@react-native-menu/menu'
 import { type as typeScale } from '@yohaku/design-system/tokens'
 import * as Clipboard from 'expo-clipboard'
+import { SymbolView } from 'expo-symbols'
 import { useRef } from 'react'
 import { Alert, StyleSheet, View, type ViewInstance } from 'react-native'
 
@@ -159,9 +160,11 @@ export function CommentCell({
             </AppText>
             {replyTargetName ? (
               <>
-                <AppText color={palette.neutral[6]} style={styles.arrow}>
-                  ›
-                </AppText>
+                <SymbolView
+                  name="chevron.right"
+                  size={9}
+                  tintColor={palette.neutral[6]}
+                />
                 <AppText
                   color={palette.accent}
                   numberOfLines={1}
@@ -250,10 +253,6 @@ const styles = StyleSheet.create({
   },
   name: {
     flexShrink: 1,
-  },
-  arrow: {
-    fontSize: 11,
-    lineHeight: typeScale.label12.lineHeight,
   },
   to: {
     flexShrink: 1,

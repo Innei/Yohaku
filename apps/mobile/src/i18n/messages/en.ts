@@ -146,6 +146,7 @@ export const en = {
     insightsLoading: 'Loading Yohaku…',
     insightsFailed: 'Yohaku failed to load. Tap to retry.',
     insightsMissing: 'No Yohaku for this piece yet',
+    insightsRefLabel: 'Jump to source',
     aiHandmade: 'Handmade',
     aiAssist: 'Assisted',
     aiFully: 'AI-written',

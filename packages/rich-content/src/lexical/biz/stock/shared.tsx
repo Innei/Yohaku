@@ -93,6 +93,14 @@ export function SymbolAvatar({
   )
 }
 
+function TrendGlyph({ up, className }: { up: boolean; className?: string }) {
+  return (
+    <svg aria-hidden className={className} viewBox="0 0 24 24">
+      <path d={up ? 'M12 4 21 20H3Z' : 'M12 20 3 4h18Z'} fill="currentColor" />
+    </svg>
+  )
+}
+
 const MARKET_STATE_LABEL: Record<MarketState, string> = {
   pre: 'PRE-MKT',
   regular: 'OPEN',
@@ -144,7 +152,6 @@ export function StockMasthead({
 
   const exch = meta.exchange?.split(/\s+|·/)[0]
   const displayName = meta.longName ?? meta.shortName ?? meta.symbol
-  const arrow = isUp ? '▲' : '▼'
   const deltaAbs = delta.replace(/^-/, '')
   const deltaPctAbs = deltaPct.replace(/^-/, '')
 
@@ -175,10 +182,11 @@ export function StockMasthead({
           <SlotText text={displayPrice} />
         </div>
         <div
-          className="text-label-12 mt-1.5 font-medium"
+          className="text-label-12 mt-1.5 inline-flex items-center gap-1 font-medium"
           style={{ color: isUp ? upText : downText }}
         >
-          <SlotText text={`${arrow} ${deltaAbs} · ${deltaPctAbs}%`} />
+          <TrendGlyph className="size-[0.75em]" up={isUp} />
+          <SlotText text={`${deltaAbs} · ${deltaPctAbs}%`} />
         </div>
         <div className="text-neutral-7 text-copy-13 mt-1 truncate">
           {displayName}

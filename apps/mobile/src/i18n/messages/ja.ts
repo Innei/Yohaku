@@ -146,6 +146,7 @@ export const ja = {
     insightsLoading: '余白を読み込み中…',
     insightsFailed: '余白の読み込みに失敗しました。タップして再試行',
     insightsMissing: 'この記事にはまだ余白がありません',
+    insightsRefLabel: '原文へ',
     aiHandmade: '手作り',
     aiAssist: '補助',
     aiFully: 'AI 主導',

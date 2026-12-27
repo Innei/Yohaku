@@ -106,6 +106,7 @@ export function MarkdownBody({
       },
       link: { color: palette.accent, underline: false },
       image: { maxHeight: 240, borderRadius: 10, marginTop: 0, marginBottom: 8 },
+      inlineImage: { size: 15 },
       thematicBreak: { color: palette.neutral[3], height: 1 },
     }
   }, [headingColor, palette, fontSize, lineHeight, serif.fontFamily])

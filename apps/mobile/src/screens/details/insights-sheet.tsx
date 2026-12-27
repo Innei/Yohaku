@@ -58,7 +58,11 @@ export function InsightsSheet({
         literary,
       )
     : null
-  const blocks = useMemo(() => insightsBlocks(markdown), [markdown])
+  const refLabel = t('insightsRefLabel')
+  const blocks = useMemo(
+    () => insightsBlocks(markdown, refLabel),
+    [markdown, refLabel],
+  )
 
   let body: ReactNode
   if (query.isPending) {

@@ -1,5 +1,6 @@
 import { type as typeScale } from '@yohaku/design-system/tokens'
 import { GlassView, isGlassEffectAPIAvailable } from 'expo-glass-effect'
+import { SymbolView } from 'expo-symbols'
 import type { ReactNode } from 'react'
 import { useEffect, useRef } from 'react'
 import {
@@ -181,9 +182,7 @@ export function CommentComposer({
               inputRef.current?.focus()
             }}
           >
-            <AppText color={palette.neutral[6]} variant="meta">
-              ✕
-            </AppText>
+            <SymbolView name="xmark" size={11} tintColor={palette.neutral[6]} />
           </SinkPressable>
         </Capsule>
       ) : null}

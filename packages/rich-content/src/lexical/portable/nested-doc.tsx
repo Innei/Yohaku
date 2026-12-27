@@ -143,13 +143,14 @@ export function LexicalNestedDocOverride({
         <span aria-hidden className="h-px flex-1 bg-(--color-neutral-3)" />
         <span className="inline-flex items-center gap-1">
           {showFull ? labels.nestedDocCollapse : labels.nestedDocExpand}
-          <span
+          <svg
             aria-hidden
-            className="inline-block transition-transform group-hover:translate-x-0.5"
+            className="inline-block size-3 fill-current transition-transform group-hover:translate-x-0.5"
             style={showFull ? { transform: 'rotate(90deg)' } : undefined}
+            viewBox="0 0 24 24"
           >
-            ›
-          </span>
+            <path d="m13.586 12l-4.95-4.95c-.574-.654-.22-1.707.707-1.707c.278 0 .503.114.707.293l5.657 5.657c.179.204.293.429.293.707s-.114.503-.293.707l-5.657 5.657c-.339.298-.8.394-1.207.159c-.588-.34-.629-1.092-.207-1.573Z" />
+          </svg>
         </span>
       </div>
       <div

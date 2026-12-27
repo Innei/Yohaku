@@ -25,7 +25,13 @@ async function fetchPhoto(baseUrl: string, id: string): Promise<AfilmoryPhoto> {
   return res.json()
 }
 
-export function AfilmoryMark({ label }: { label: string }) {
+export function AfilmoryMark({
+  external = false,
+  label,
+}: {
+  external?: boolean
+  label: string
+}) {
   const palette = usePalette()
   return (
     <View style={styles.mark}>
@@ -37,6 +43,13 @@ export function AfilmoryMark({ label }: { label: string }) {
       <AppText color={palette.neutral[5]} style={styles.markText}>
         {label}
       </AppText>
+      {external ? (
+        <SymbolView
+          name="arrow.up.right"
+          size={8}
+          tintColor={palette.neutral[5]}
+        />
+      ) : null}
     </View>
   )
 }
@@ -113,7 +126,7 @@ export function AfilmoryPolaroid({
             style={styles.openButton}
             onPress={() => doc.onLinkPress?.(photoDetailHref(baseUrl, item.id))}
           >
-            <AfilmoryMark label="AFILMORY ↗" />
+            <AfilmoryMark external label="AFILMORY" />
           </NativePressable>
         </View>
       </View>

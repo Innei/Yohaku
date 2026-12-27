@@ -66,7 +66,13 @@ export const LeetcodeCard: FC<Props> = ({ data, className }) => {
         )}
         {likes != null && Number(likes) > 0 && (
           <span className="inline-flex items-center gap-1 text-label-12 text-neutral-6">
-            <span className="text-label-12">▲</span>
+            <svg
+              aria-hidden
+              className="size-[0.75em] fill-current"
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 4 21 20H3Z" />
+            </svg>
             <span className="font-mono text-neutral-8">
               {fmtCount(Number(likes))}
             </span>

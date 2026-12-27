@@ -7,6 +7,7 @@ import { usePrintFallback } from '../../../host'
 import { ImagePlaceholder } from '../../../lib/image-placeholder'
 import {
   AfilmoryGlyph,
+  ArrowUpRightGlyph,
   buildFilterHref,
   buildPhotoDetailHref,
   resolveAssetUrl,
@@ -194,8 +195,9 @@ function PolaroidHoverOverlay({
           <AfilmoryGlyph className="size-[11px]" />
           AFILMORY
         </span>
-        <span className="font-mono text-[9px] tracking-[0.12em] text-white/85">
-          View ↗
+        <span className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.12em] text-white/85">
+          View
+          <ArrowUpRightGlyph className="size-[10px]" />
         </span>
       </div>
       {caption ? (
@@ -465,12 +467,13 @@ function CollectionHeader({
         </span>
         <span aria-hidden className="h-3 w-px bg-neutral-4" />
         <a
-          className="font-mono text-[10px] tracking-[0.12em] text-neutral-7 uppercase transition-colors hover:text-(--afilmory-accent,--color-accent)"
+          className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.12em] text-neutral-7 uppercase transition-colors hover:text-(--afilmory-accent,--color-accent)"
           href={viewAllHref}
           rel="noopener noreferrer"
           target="_blank"
         >
-          View All ↗
+          View All
+          <ArrowUpRightGlyph className="size-[10px]" />
         </a>
       </div>
     </header>

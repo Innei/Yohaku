@@ -33,6 +33,17 @@ export function buildFilterHref(
   return qs ? `${base}/?${qs}` : `${base}/`
 }
 
+export function ArrowUpRightGlyph({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden className={className} viewBox="0 0 24 24">
+      <path
+        d="M15.586 7H10c-.639-.042-1.142-.603-.966-1.259c.122-.453.515-.711.966-.741h8c.198.013.325.033.5.134c.322.186.476.506.5.866v8c-.03.451-.288.844-.741.966c-.656.176-1.217-.327-1.259-.966V8.414l-9.95 9.95c-.41.359-1.01.404-1.414 0c-.405-.404-.359-1.005 0-1.414Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
 export function AfilmoryGlyph({ className }: { className?: string }) {
   return (
     <svg

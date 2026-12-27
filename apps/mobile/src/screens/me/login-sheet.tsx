@@ -1,5 +1,6 @@
 import { Image } from 'expo-image'
 import { useRouter } from 'expo-router'
+import { SymbolView } from 'expo-symbols'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, StyleSheet, View } from 'react-native'
 
@@ -182,9 +183,13 @@ export function LoginSheet() {
             ]}
             onPress={() => setAcceptedTerms((current) => !current)}
           >
-            <AppText color={palette.neutral[1]} variant="meta">
-              {acceptedTerms ? '✓' : ''}
-            </AppText>
+            {acceptedTerms ? (
+              <SymbolView
+                name="checkmark"
+                size={13}
+                tintColor={palette.neutral[1]}
+              />
+            ) : null}
           </SinkPressable>
           <View style={styles.agreementCopy}>
             <SinkPressable

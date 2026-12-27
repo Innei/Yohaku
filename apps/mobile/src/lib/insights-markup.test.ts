@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   insightsBlocks,
   parseYohakuRefUrl,
+  YOHAKU_REF_ICON,
   YOHAKU_REF_SCHEME,
 } from './insights-markup'
 
@@ -17,11 +18,12 @@ describe('insightsBlocks', () => {
           '',
           '<!-- insights-meta: {"genre":"tech"} -->',
         ].join('\n'),
+        '跳至原文',
       ),
     ).toEqual([
       {
         type: 'markdown',
-        markdown: `## TL;DR\n\n灰度是缓存问题[↖](${YOHAKU_REF_SCHEME}?quote=${encodeURIComponent('先缓存')}&section=${encodeURIComponent('§分流')})。`,
+        markdown: `## TL;DR\n\n灰度是缓存问题[![跳至原文](${YOHAKU_REF_ICON})](${YOHAKU_REF_SCHEME}?quote=${encodeURIComponent('先缓存')}&section=${encodeURIComponent('§分流')})。`,
       },
     ])
   })

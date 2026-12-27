@@ -146,6 +146,7 @@ export const ko = {
     insightsLoading: '여백을 불러오는 중…',
     insightsFailed: '여백을 불러오지 못했습니다. 탭하여 다시 시도',
     insightsMissing: '이 글에는 아직 여백이 없습니다',
+    insightsRefLabel: '원문으로 이동',
     aiHandmade: '수작업',
     aiAssist: '보조',
     aiFully: 'AI 집필',
