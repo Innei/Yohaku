@@ -23,8 +23,18 @@ describe('narration boundaries', () => {
     expect(paragraph).toBeGreaterThan(0)
     expect(before).toBeGreaterThan(paragraph)
     expect(after).toBeGreaterThan(paragraph)
+    expect(before).toBeGreaterThan(1000)
+    expect(after).toBeGreaterThan(1000)
     expect(within).toBe(0)
     expect(end).toBe(0)
+  })
+
+  it('never shortens a heading pause when a divider precedes the heading', () => {
+    const [plain, , withDivider] = pauses(
+      ['paragraph', 'heading', 'paragraph', 'horizontalrule', 'heading'],
+      ['0', '1', '2', '4'],
+    )
+    expect(withDivider).toBeGreaterThanOrEqual(plain)
   })
 
   it.each(['quote', 'rich-quote', 'list'])(

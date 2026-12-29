@@ -32,7 +32,7 @@ export function indexTtsBlocks(content: string | null | undefined): TtsBlocks {
 function boundaryMs(type: string | undefined) {
   switch (type) {
     case 'heading': {
-      return 800
+      return 1200
     }
     case 'quote':
     case 'rich-quote':
@@ -55,13 +55,14 @@ export function ttsPauseAfterMs(
 
   const from = blocks.get(current.blockId)
   const to = blocks.get(next.blockId)
-  if (from && to && from.section !== to.section) return 1000
+  const sectionBreak = from && to && from.section !== to.section
 
   // A skipped illustration, code block or blank line also breaks the flow.
   const skipped = from && to && to.index > from.index + 1
   return Math.max(
     boundaryMs(from?.type),
     boundaryMs(to?.type),
+    sectionBreak ? 1000 : 0,
     skipped ? 500 : 0,
   )
 }
