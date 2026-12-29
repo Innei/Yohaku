@@ -1,7 +1,11 @@
 import { YohakuNative } from '@modules/yohaku'
 import { useQuery } from '@tanstack/react-query'
+import {
+  indexTtsBlocks,
+  ttsPauseAfterMs,
+} from '@yohaku/rich-content/src/lexical/tts.ts'
 import { useFocusEffect } from 'expo-router'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, AppState } from 'react-native'
 
 import { api } from '@/api/client'
@@ -23,12 +27,14 @@ function hasTtsNative(): boolean {
 export function useTtsSession({
   articleId,
   available,
+  content,
   lang,
   stale,
   title,
 }: {
   articleId: string | undefined
   available: boolean
+  content: string | null
   lang: string
   stale: boolean
   title: string | undefined
@@ -75,6 +81,12 @@ export function useTtsSession({
 
   const segments = ttsQuery.data?.segments ?? []
   segmentsRef.current = segments
+  const blocks = useMemo(
+    () => indexTtsBlocks(activated ? content : null),
+    [activated, content],
+  )
+  const blocksRef = useRef(blocks)
+  blocksRef.current = blocks
 
   const status: TtsStatus = !available
     ? 'idle'
@@ -105,6 +117,11 @@ export function useTtsSession({
       try {
         await YohakuNative.loadTts({
           artist: ARTIST,
+          pauseAfterMs: ttsPauseAfterMs(
+            blocksRef.current,
+            segment,
+            segmentsRef.current[index + 1],
+          ),
           rate: playbackRateRef.current,
           title: titleRef.current ?? ARTIST,
           url: segment.url,

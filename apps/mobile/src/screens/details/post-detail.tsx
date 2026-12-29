@@ -241,6 +241,7 @@ export function PostDetailScreen({
   const tts = useTtsSession({
     articleId: post?.id,
     available: post?.articleMeta?.tts?.available === true,
+    content: body,
     lang: locale,
     stale: post?.articleMeta?.tts?.stale === true,
     title: post?.title,

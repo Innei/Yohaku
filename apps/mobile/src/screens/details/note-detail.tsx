@@ -223,6 +223,7 @@ export function NoteDetailScreen({
   const tts = useTtsSession({
     articleId: note?.id,
     available: note?.articleMeta?.tts?.available === true,
+    content: body,
     lang: locale,
     stale: note?.articleMeta?.tts?.stale === true,
     title: note?.title,

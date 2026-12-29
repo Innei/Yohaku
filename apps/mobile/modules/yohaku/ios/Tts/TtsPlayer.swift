@@ -4,6 +4,7 @@ import MediaPlayer
 
 struct TtsLoadPayload: Record {
   @Field var artist: String = ""
+  @Field var pauseAfterMs: Double = 0
   @Field var rate: Double = 1
   @Field var title: String = ""
   @Field var url: String = ""
@@ -18,6 +19,8 @@ final class TtsPlayer {
   private var endObserver: NSObjectProtocol?
   private var failObserver: NSObjectProtocol?
   private var interruptObserver: NSObjectProtocol?
+  private var pauseAfterMs: Double = 0
+  private var pendingEnd: DispatchWorkItem?
   private var rate: Float = 1
   private var title = ""
   private var artist = ""
@@ -28,6 +31,7 @@ final class TtsPlayer {
       emit("onTtsError", ["message": "invalid url"])
       return
     }
+    pauseAfterMs = payload.pauseAfterMs
     rate = Float(payload.rate)
     title = payload.title
     artist = payload.artist
@@ -43,12 +47,18 @@ final class TtsPlayer {
 
   func play() {
     activateSession()
+    if pendingEnd != nil {
+      finishSegment()
+      return
+    }
     current?.play()
     current?.rate = rate
     updateNowPlaying(playing: true)
   }
 
   func pause() {
+    // Keep the finished item marked so resume advances instead of replaying it.
+    pendingEnd?.cancel()
     current?.pause()
     updateNowPlaying(playing: false)
   }
@@ -97,8 +107,9 @@ final class TtsPlayer {
         forName: .AVPlayerItemDidPlayToEndTime,
         object: item,
         queue: .main
-      ) { [weak self] _ in
-        self?.emit("onTtsEnded", [:])
+      ) { [weak self, weak player] _ in
+        guard let self, let player, self.current === player else { return }
+        self.scheduleEnd()
       }
       failObserver = NotificationCenter.default.addObserver(
         forName: .AVPlayerItemFailedToPlayToEndTime,
@@ -110,7 +121,29 @@ final class TtsPlayer {
     }
   }
 
+  private func scheduleEnd() {
+    guard pendingEnd == nil else { return }
+    guard pauseAfterMs > 0 else {
+      finishSegment()
+      return
+    }
+    // Keep background narration and lock-screen controls on the native clock.
+    let work = DispatchWorkItem { [weak self] in self?.finishSegment() }
+    pendingEnd = work
+    updateNowPlaying(playing: true)
+    let delay = pauseAfterMs / 1000 / Double(rate)
+    DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+  }
+
+  private func finishSegment() {
+    pendingEnd?.cancel()
+    pendingEnd = nil
+    emit("onTtsEnded", [:])
+  }
+
   private func detachCurrent() {
+    pendingEnd?.cancel()
+    pendingEnd = nil
     if let timeObserver, let current {
       current.removeTimeObserver(timeObserver)
     }
@@ -162,8 +195,7 @@ final class TtsPlayer {
       return
     }
     if type == .began {
-      current?.pause()
-      updateNowPlaying(playing: false)
+      pause()
       emit("onTtsInterrupted", ["shouldResume": false])
       return
     }
@@ -216,7 +248,8 @@ final class TtsPlayer {
       info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = elapsed.isFinite ? elapsed : 0
       info[MPMediaItemPropertyPlaybackDuration] = duration.isFinite ? duration : 0
     }
-    info[MPNowPlayingInfoPropertyPlaybackRate] = playing ? rate : 0
+    let betweenSegments = pendingEnd?.isCancelled == false
+    info[MPNowPlayingInfoPropertyPlaybackRate] = playing || betweenSegments ? rate : 0
     MPNowPlayingInfoCenter.default().nowPlayingInfo = info
   }
 

@@ -49,6 +49,7 @@ interface YohakuNativeModule {
   liquidGlassAvailable: boolean
   loadTts(payload: {
     artist: string
+    pauseAfterMs: number
     rate: number
     title: string
     url: string
