@@ -108,7 +108,7 @@ pnpm --filter @yohaku/mobile ios   # macOS + Xcode
 
 ## 许可
 
-Copyright © 2026 Innei.
+Copyright © 2027 Innei.
 
 - `apps/mobile/` 与 `packages/rich-content/` 采用 [MIT 许可证](./apps/mobile/LICENSE)，版权 Innei。
 - `design-system/` 子目录下的代码（tokens、脚本、showcase、模板等）采用 [MIT 许可证](./design-system/LICENSE)。

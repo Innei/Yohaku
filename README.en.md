@@ -108,7 +108,7 @@ The full web implementation continues in [Innei-dev/Yohaku](https://github.com/I
 
 ## License
 
-Copyright © 2026 Innei.
+Copyright © 2027 Innei.
 
 - `apps/mobile/` and `packages/rich-content/` are [MIT](./apps/mobile/LICENSE), copyright Innei.
 - Code under `design-system/` (tokens, scripts, showcase, templates) is released under the [MIT License](./design-system/LICENSE).

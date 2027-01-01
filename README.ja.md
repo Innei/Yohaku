@@ -108,7 +108,7 @@ API の初期値は空、bundle id は `dev.yohaku.app`。生成された `ios/`
 
 ## ライセンス
 
-Copyright © 2026 Innei.
+Copyright © 2027 Innei.
 
 - `apps/mobile/` と `packages/rich-content/` は [MIT License](./apps/mobile/LICENSE)（Copyright Innei）です。
 - `design-system/` 以下のコード（トークン、スクリプト、showcase、テンプレートなど）は [MIT License](./design-system/LICENSE) で公開しています。
